@@ -1,0 +1,321 @@
+* {
+    margin: 0;               /* elimina el margen exterior por defecto de todos los elementos */
+    padding: 0;              /* elimina el espacio interior por defecto de todos los elementos */
+    box-sizing: border-box;  /* el padding y el border NO agrandan el elemento, quedan adentro */
+}
+ 
+ 
+/* ============================================================
+   2. HEADER Y NAVEGACIÓN
+   Controla la barra de navegación superior:
+   el contenedor <header>, el <nav> y los <a> (links del menú).
+   ============================================================ */
+ 
+/* --- Contenedor del header (barra superior completa) --- */
+header {
+    width: 100%;               /* ocupa todo el ancho de la pantalla */
+    padding: 0;                /* sin espacio interior */
+    margin-bottom: 0;          /* sin separación hacia abajo */
+    background-color: #d61c1c; /* color de fondo rojo del header */
+}
+ 
+/* --- Contenedor del menú de navegación --- */
+nav {
+    display: flex;             /* activa flexbox para poner los links en fila */
+    flex-direction: row;       /* los links se acomodan en fila horizontal */
+    justify-content: center;   /* centra los links horizontalmente */
+    align-items: center;       /* centra los links verticalmente */
+    flex-wrap: wrap;           /* si no caben en una línea, bajan a la siguiente */
+    background-color: #b70e0e; /* color de fondo del nav (rojo más oscuro que el header) */
+    padding: 14px 20px;        /* espacio interior: 14px arriba/abajo, 20px izq/der */
+    gap: 5px;                  /* espacio entre cada link del menú */
+    border-bottom: 5px solid #d2caca; /* línea decorativa en la parte inferior del nav */
+}
+ 
+/* --- Cada link individual del menú --- */
+nav a {
+    display: inline-block;         /* los links van en fila pero aceptan padding */
+    color: #000000;                /* color del texto de los links */
+    text-decoration: none;         /* quita el subrayado por defecto de los links */
+    margin-right: 5px;             /* separación extra entre cada link */
+    font-size: 20px;               /* tamaño del texto de los links del menú */
+    padding: 6px 14px;             /* espacio interior del link (arriba/abajo, izq/der) */
+    border-radius: 10px;           /* esquinas redondeadas en cada link */
+    letter-spacing: 0.5px;         /* espacio extra entre letras */
+    transition: background-color 0.3s; /* animación suave al cambiar de color */
+    position: relative;            /* base para efectos de capas con z-index */
+    z-index: 1;                    /* capa del elemento sobre otros si se superponen */
+}
+ 
+/* --- Efecto hover: qué pasa al pasar el mouse sobre un link --- */
+nav a:hover {
+    background-color: #dad3d3; /* fondo gris claro al pasar el mouse */
+    color: #0d0d0d;            /* texto casi negro al pasar el mouse */
+}
+ 
+ 
+/* ============================================================
+   3. FONDO Y COLORES GENERALES
+   Define los colores de fondo del body, main, footer
+   y de las secciones principales de la página.
+   ============================================================ */
+ 
+/* --- Fondo general de toda la página --- */
+body {
+    background-color: #F2EAE4;               /* fondo beige claro general */
+    font-family: 'Segoe UI', Georgia, serif; /* tipo de letra base del sitio */
+    font-size: 16px;                         /* tamaño base del texto */
+    color: #2a1a1a;                          /* color de texto general (casi negro) */
+    line-height: 1.6;                        /* espaciado entre líneas */
+}
+ 
+/* --- Fondo del área de contenido principal --- */
+main {
+    text-align: center;
+    width: 90%;                              /* ocupa el 90% del ancho de la pantalla */
+    margin: 30px auto;                       /* 30px arriba/abajo, centrado horizontalmente */
+    padding: 30px;                           /* espacio interior de 30px en todos los lados */
+    background-color: #d7b8b8;              /* fondo rosado/vino claro del área principal */
+    border-radius: 12px;                     /* esquinas redondeadas del contenedor main */
+    box-shadow: 0 4px 20px rgba(61, 0, 0, 0.15); /* sombra suave con tono vino */
+}
+ 
+/* --- Fondo del footer --- */
+footer {
+    background-color: #040D21; /* fondo azul marino oscuro */
+    opacity: 1;                /* 1 = completamente visible (0 sería invisible) */
+}
+ 
+/* --- Fondo de la sección de hobbies (si aplica) --- */
+.hobbies-grid {
+    background-color: #F2EAE4; /* fondo beige claro para la sección de hobbies */
+}
+ 
+ 
+/* ============================================================
+   4. TIPOGRAFÍA Y TEXTO
+   Controla el tipo de letra, tamaño, color y alineación
+   de todos los textos: títulos (h1, h2, h3), párrafos (p) y listas (ul, li).
+   ============================================================ */
+ 
+/* --- Título principal (h1) --- */
+h1 {
+    font-family: Georgia, serif; /* tipo de letra elegante para títulos principales */
+    font-size: 2rem;             /* tamaño grande (2 veces el tamaño base) */
+    color: #3D0000;              /* vino oscuro para el título */
+    text-align: center;          /* texto centrado */
+    line-height: 1.3;            /* espaciado entre líneas del título */
+    margin-bottom: 15px;         /* separación de 15px hacia abajo */
+    letter-spacing: 1px;         /* espacio extra entre cada letra */
+}
+ 
+/* --- Subtítulos (h2) --- */
+h2 {
+    font-family: Georgia, serif; /* mismo tipo de letra que h1 */
+    font-size: 1.4rem;           /* tamaño mediano para subtítulos */
+    color: #7A1A1A;              /* vino medio para subtítulos */
+    text-align: center;          /* subtítulos centrados */
+    line-height: 1.4;            /* espaciado entre líneas */
+    margin: 20px 0 10px;         /* 20px arriba, 0 izq/der, 10px abajo */
+}
+ 
+/* --- Títulos de tarjetas u otros (h3) --- */
+h3 {
+    font-size: 1.1rem;  /* tamaño pequeño para títulos de tarjetas */
+    color: #3D0000;     /* vino oscuro */
+    line-height: 1.4;   /* espaciado entre líneas */
+}
+ 
+/* --- Párrafos de texto (p) --- */
+p {
+    font-size: 1rem;     /* tamaño normal para párrafos */
+    line-height: 1.7;    /* bastante espaciado para facilitar la lectura */
+    color: #2a1a1a;      /* casi negro para el texto de párrafos */
+    text-align: justify; /* texto justificado (alineado a ambos lados) */
+}
+ 
+/* --- Listas (ul) --- */
+ul {
+    list-style: none;    /* elimina los puntos por defecto de la lista */
+    padding: 10px;       /* espacio interior de la lista */
+    font-size: 1rem;     /* tamaño normal */
+    line-height: 2;      /* bastante espacio entre items para que respire */
+    color: #2a1a1a;      /* casi negro */
+    text-align: left;    /* lista alineada a la izquierda */
+    display: inline-block;
+}
+ 
+/* --- Punto decorativo antes de cada item de lista --- */
+ul li::before {
+    content: "• ";  /* agrega un punto personalizado antes de cada item */
+    color: #7A1A1A; /* color vino para el punto decorativo */
+}
+ 
+ 
+/* ============================================================
+   5. IMÁGENES
+   Controla el tamaño, bordes y alineación de las imágenes
+   que aparecen dentro del <main>.
+   ============================================================ */
+ 
+/* --- Imágenes dentro del contenido principal --- */
+main img {
+    max-width: 80%;               /* la imagen no supera el 80% del contenedor */
+    height: auto;                 /* mantiene la proporción original de la imagen */
+    border: 3px solid #7A1A1A;   /* borde de 3px sólido color vino */
+    border-radius: 10px;          /* esquinas redondeadas */
+    margin: 15px auto;            /* 15px arriba/abajo, centrada horizontalmente */
+    padding: 5px;                 /* espacio entre la imagen y su borde */
+    display: block;               /* necesario para que el margin auto funcione y centre */
+}
+ 
+ 
+/* ============================================================
+   6. TABLA (Plan de estudios / Pensum)
+   Controla el diseño de la tabla de asignaturas y créditos
+   usando CSS Grid. Incluye encabezados, filas, hover y total.
+   ============================================================ */
+ 
+/* --- Contenedor principal de la tabla --- */
+.tabla {
+    display: grid;                            /* usa CSS Grid para estructurar la tabla */
+    grid-template-columns: 1fr auto;          /* primera columna flexible, segunda se ajusta al contenido */
+    background: rgb(202, 170, 150);           /* fondo café claro para la tabla */
+    border-radius: 8px;                       /* esquinas redondeadas */
+    overflow: hidden;                         /* recorta los bordes para que respeten el border-radius */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);   /* sombra suave alrededor de la tabla */
+    margin-bottom: 40px;                      /* separación de 40px debajo de cada tabla */
+}
+ 
+/* --- Fila de encabezado de la tabla --- */
+.encabezado {
+    display: contents; /* hace que los hijos del encabezado participen directamente en el grid */
+}
+ 
+/* --- Celdas del encabezado (Asignaturas / Créditos) --- */
+.encabezado span {
+    background-color: #83c6bc; /* fondo verde azulado para el encabezado */
+    color: rgb(0, 0, 0);       /* texto negro */
+    padding: 10px 15px;        /* espacio interior de las celdas del encabezado */
+    font-weight: bold;         /* texto en negrita */
+}
+ 
+/* --- Filas de datos de la tabla --- */
+.fila {
+    display: contents; /* los hijos de cada fila participan directamente en el grid */
+}
+ 
+/* --- Celdas de cada fila --- */
+.fila span {
+    padding: 8px 15px;           /* espacio interior de cada celda */
+    border-bottom: 1px solid #ddd; /* línea separadora entre filas */
+}
+ 
+/* --- Efecto hover: resalta la fila al pasar el mouse --- */
+.fila:hover span {
+    background-color: #dd826b; /* fondo naranja/salmón al pasar el mouse sobre la fila */
+}
+ 
+/* --- Fila de totales (última fila destacada) --- */
+.fila.total span {
+    background-color: #a53a3a; /* fondo vino para la fila de total */
+    font-weight: bold;         /* texto en negrita */
+}
+ 
+ 
+/* ============================================================
+   7. TARJETAS Y CAJAS ESPECIALES
+   Controla el diseño de los recuadros de descripción,
+   tarjetas de hobbies y otras cajas decorativas.
+   ============================================================ */
+ 
+/* --- Caja de descripción debajo de las fotos o secciones --- */
+.descripcion-seccion {
+    max-width: 700px;              /* no se extiende más de 700px de ancho */
+    margin: 15px auto 30px;        /* centrada con espacio arriba y abajo */
+    padding: 20px 25px;            /* espacio interior cómodo */
+    background-color: #fff;        /* fondo blanco */
+    border-left: 4px solid #7A1A1A; /* línea decorativa vinotinto a la izquierda */
+    border-radius: 8px;            /* esquinas redondeadas */
+    text-align: left;              /* texto alineado a la izquierda */
+    box-shadow: 0 2px 8px rgba(61, 0, 0, 0.1); /* sombra suave con tono vino */
+}
+ 
+/* --- Párrafos dentro de la caja de descripción --- */
+.descripcion-seccion p {
+    margin-bottom: 12px; /* separación de 12px entre párrafos */
+}
+ 
+/* --- Lista dentro de la caja de descripción --- */
+.descripcion-seccion ul {
+    display: block;     /* la lista ocupa todo el ancho disponible */
+    padding-left: 10px; /* sangría de 10px a la izquierda */
+}
+ 
+/* --- Items de la lista dentro de la caja de descripción --- */
+.descripcion-seccion ul li {
+    line-height: 1.9;   /* bastante espacio entre items para facilitar la lectura */
+    color: #2a1a1a;     /* texto casi negro */
+}
+ 
+/* --- Tarjetas individuales (hobbies u otras secciones en cuadrícula) --- */
+.hobby-card {
+    background-color: #fff;        /* fondo blanco para cada tarjeta */
+    border: 2px solid #9E8272;     /* borde color café alrededor de la tarjeta */
+    opacity: 1;                    /* completamente visible */
+    transition: opacity 0.3s ease, transform 0.3s ease; /* animación suave al hacer hover */
+}
+ 
+/* --- Efecto hover sobre las tarjetas: se elevan levemente --- */
+.hobby-card:hover {
+    opacity: 0.9;               /* levemente transparente al pasar el mouse */
+    transform: translateY(-4px); /* se mueve 4px hacia arriba (efecto de elevación) */
+}
+
+.descripcion-entrada {
+    max-width: 700px;              /* no se extiende más de 700px de ancho */
+    margin: 15px auto 30px;        /* centrada con espacio arriba y abajo */
+    padding: 20px 25px;            /* espacio interior cómodo */
+    background-color: #fff;        /* fondo blanco */
+    border-left: 4px solid #7A1A1A; /* línea decorativa vinotinto a la izquierda */
+    border-radius: 8px;            /* esquinas redondeadas */
+    text-align: left;              /* texto alineado a la izquierda */
+    box-shadow: 0 2px 8px rgba(61, 0, 0, 0.1); /* sombra suave con tono vino */
+}
+ 
+/* --- Párrafos dentro de la caja de descripción --- */
+.descripcion-entrada p {
+    margin-bottom: 12px; /* separación de 12px entre párrafos */
+}
+ 
+ 
+/* ============================================================
+   8. FOOTER
+   Controla el pie de página: alineación, espaciado y color del texto.
+   ============================================================ */
+ 
+/* --- Contenedor del footer --- */
+footer {
+    text-align: center;           /* centra el contenido del footer */
+    width: 100%;                  /* ocupa todo el ancho de la pantalla */
+    padding: 20px;                /* espacio interior de 20px */
+    margin-top: 30px;             /* separación de 30px con el contenido de arriba */
+    border-top: 2px solid #7A1A1A; /* línea vinotinto solo en la parte superior */
+}
+ 
+/* --- Texto del footer --- */
+footer p {
+    color: #F2EAE4; /* beige claro para que el texto se vea sobre el fondo oscuro */
+}
+
+/* ============================================================
+   8. mapa de la universidad
+   ============================================================ */
+.contenedor-mapa {
+    width: 80%;              /* ancho del mapa */
+    margin: 20px auto;       /* centrado con espacio arriba y abajo */
+    border-radius: 12px;     /* esquinas redondeadas */
+    overflow: hidden;        /* recorta el iframe para que respete el border-radius */
+    border: 3px solid #7A1A1A; /* borde vinotinto igual que tus imágenes */
+    box-shadow: 0 4px 15px rgba(61, 0, 0, 0.2); /* sombra suave */
+}
